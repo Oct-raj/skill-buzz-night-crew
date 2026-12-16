@@ -1,0 +1,10 @@
+{"at":"2026-12-16T20:25:04.359Z","event":"crew.started","target":"/home/hatch/workspace/night-shift-skill-buzz-night-crew/sample/skill-buzz-sample","modelLabel":"Omega runtime + free local rule-based provider (no API key, no cost)","doneSteps":[]}
+{"at":"2026-12-16T20:25:04.743Z","event":"watcher.done","issueCount":4,"traceId":"trace_84028ab9-ba06-422f-989a-570aaac31fc0"}
+{"at":"2026-12-16T20:25:05.060Z","event":"reporter.done","reportPath":"/home/hatch/workspace/night-shift-skill-buzz-night-crew/runs/pull-plug-proof/MORNING-REPORT.md","traceId":"trace_ce0c3e10-12b7-4a3b-b671-cd0c5fe045ee"}
+{"at":"2026-12-16T20:25:10.066Z","event":"heartbeat","beat":1,"elapsedMs":5006,"issueCount":4}
+{"at":"2026-12-16T20:25:15.072Z","event":"heartbeat","beat":2,"elapsedMs":10012,"issueCount":4}
+{"at":"2026-12-16T20:25:17.132Z","event":"crew.resumed","target":"/home/hatch/workspace/night-shift-skill-buzz-night-crew/sample/skill-buzz-sample","modelLabel":"Omega runtime + free local rule-based provider (no API key, no cost)","doneSteps":["watcher","reporter"]}
+{"at":"2026-12-16T20:25:17.134Z","event":"watcher.skipped-resume"}
+{"at":"2026-12-16T20:25:17.135Z","event":"reporter.skipped-resume"}
+{"at":"2026-12-16T20:25:17.135Z","event":"crew.finished","heartbeats":0}
+{"at":"2026-12-16T20:25:20.080Z","event":"heartbeat","beat":3,"elapsedMs":15020,"issueCount":4}

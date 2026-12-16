@@ -1,0 +1,109 @@
+{
+  "steps": {
+    "watcher": {
+      "scan": {
+        "target": "/home/hatch/workspace/night-shift-skill-buzz-night-crew/sample/skill-buzz-sample",
+        "filesScanned": 2,
+        "issueCount": 4,
+        "byKind": {
+          "trailing-whitespace": 1,
+          "todo": 1,
+          "console-log": 1,
+          "no-final-newline": 1
+        },
+        "issues": [
+          {
+            "file": "src/gigs.js",
+            "line": 2,
+            "kind": "trailing-whitespace",
+            "severity": "info",
+            "safe": true,
+            "detail": "trailing whitespace"
+          },
+          {
+            "file": "src/gigs.js",
+            "line": 3,
+            "kind": "todo",
+            "severity": "low",
+            "safe": false,
+            "detail": "// TODO: add commission rule"
+          },
+          {
+            "file": "src/gigs.js",
+            "line": 4,
+            "kind": "console-log",
+            "severity": "low",
+            "safe": false,
+            "detail": "console statement in non-test code"
+          },
+          {
+            "file": "src/gigs.js",
+            "line": 6,
+            "kind": "no-final-newline",
+            "severity": "info",
+            "safe": true,
+            "detail": "file does not end with a newline"
+          }
+        ]
+      },
+      "classification": {
+        "safeCount": 2,
+        "needsHumanCount": 2,
+        "safe": [
+          {
+            "file": "src/gigs.js",
+            "line": 2,
+            "kind": "trailing-whitespace",
+            "severity": "info",
+            "safe": true,
+            "detail": "trailing whitespace"
+          },
+          {
+            "file": "src/gigs.js",
+            "line": 6,
+            "kind": "no-final-newline",
+            "severity": "info",
+            "safe": true,
+            "detail": "file does not end with a newline"
+          }
+        ],
+        "needsHuman": [
+          {
+            "file": "src/gigs.js",
+            "line": 3,
+            "kind": "todo",
+            "severity": "low",
+            "safe": false,
+            "detail": "// TODO: add commission rule"
+          },
+          {
+            "file": "src/gigs.js",
+            "line": 4,
+            "kind": "console-log",
+            "severity": "low",
+            "safe": false,
+            "detail": "console statement in non-test code"
+          }
+        ],
+        "verdict": "Safe tidy-ups can be prepared automatically; the rest needs a human decision."
+      },
+      "traceId": "trace_84028ab9-ba06-422f-989a-570aaac31fc0",
+      "toolCalls": 2
+    },
+    "reporter": {
+      "fixes": {
+        "changedFiles": [
+          "src/gigs.js"
+        ],
+        "tirion": {
+          "status": "installed-no-provider-check",
+          "detail": "tirion 0.5.0.983+a793bae22837"
+        }
+      },
+      "reportPath": "/home/hatch/workspace/night-shift-skill-buzz-night-crew/runs/pull-plug-proof/MORNING-REPORT.md",
+      "traceId": "trace_ce0c3e10-12b7-4a3b-b671-cd0c5fe045ee"
+    }
+  },
+  "startedAt": "2026-12-16T20:25:04.359Z",
+  "heartbeats": 3
+}
