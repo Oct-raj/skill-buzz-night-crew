@@ -1,0 +1,20 @@
+{
+  "name": "skill-buzz-night-crew",
+  "version": "0.1.0",
+  "description": "Two Omega agents check Skill Buzz code overnight and write a Morning Report. Built for WeMakeDevs Night Shift (17-23 Dec 2026) with Tirion + Omega + SonarQube.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "demo": "node src/cli.mjs --minutes 0",
+    "night-shift": "node src/cli.mjs --hours 6 --heartbeat-seconds 1800",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega": "^1.4.2",
+    "@future-agi/omega-core": "^1.4.2"
+  },
+  "type": "module"
+}
