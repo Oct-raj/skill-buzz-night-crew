@@ -1,4 +1,4 @@
-# Night Shift submission checklist — Skill Buzz Night Crew
+# Night Shift submission checklist — NightCrew
 
 Deadline: **23 Dec 2026, 11:59 PM IST**. Rules verified 17 Dec 2026 at
 wemakedevs.org/hackathons/nightshift: built with Tirion, agents run on
@@ -14,21 +14,31 @@ form on submit. Faked logs/staged demos = disqualification.
 - [x] Demo shift produced a real Morning Report + run log on the sample fixture
 - [x] Pull-the-plug: killed mid-shift, `--resume` skipped finished steps, log proves it
 - [x] Tirion CLI 0.5.0.983 installed and signature-verified; crew detects it
+- [x] **Tirion on a free local model (17 Dec 2026, Raj approved local route)**:
+      llama.cpp serving Qwen3-1.7B Q4_K_M on 127.0.0.1:9931, Tirion provider
+      `llamacpp` with authentication `none`, `TIRION_OFFLINE=1`. No account,
+      no API key, $0. Proof run: Tirion read `src/scanner.mjs` through its
+      own tools (2 tool calls, 2 successes) and replied — see
+      `runs/tirion-local-proof/PROOF.md`. Slow on CPU (~8.5 min) and the
+      small model's review is shallow; claim only that Tirion genuinely
+      runs/checks code locally. Start server: `scripts/start-local-model.sh`;
+      config template: `tirion-settings.toml` (copy routes into Tirion user
+      settings, or trust the workspace file with `/trust`).
 - [x] MIT license, README, .gitignore, no secrets in repo
 
 ## Pending — needs Raj / accounts (secure route only, never keys in chat)
-- [ ] **Tirion model provider**: Tirion is free but needs Raj's own model
-      provider (API key or subscription) or a local model.
-      Raj runs `tirion auth login --setup` himself and enters credentials
-      in Tirion's own flow. Then build/fix work can genuinely be done
-      *with Tirion* and shown in the demo video. Until then Tirion usage
-      is install + detection only — do not claim more.
-- [ ] **Public GitHub repo**: create + push only after Raj approves.
-      Local git repo is prepared; nothing pushed yet.
-- [ ] **SonarQube Cloud project**: Raj signs in at sonarcloud.io with
-      GitHub, creates free public project, fills keys in
-      `sonar-project.properties`, adds `SONAR_TOKEN` as GitHub Actions
-      secret himself. Then verify quality gate passes on main.
+- [x] **Public GitHub repo**: live at github.com/Oct-raj/skill-buzz-night-crew
+      (uploaded 17 Dec 2026 after Raj approved). New local commits are NOT
+      pushed yet — push only after Raj approves (browser upload route,
+      GitHub App access to this repo not granted).
+- [x] **SonarQube Cloud project**: created 20 Dec 2026 (free, public,
+      org `oct-raj`, project `Oct-raj_skill-buzz-night-crew`, display
+      name NightCrew). First automatic analysis done: Security C
+      (2 issues), Reliability D (3 issues), Maintainability A,
+      duplications 0.0%. Still to do: fix those 5 issues, add
+      `SONAR_TOKEN` GitHub secret for CI analysis, verify the event
+      quality gate passes on main. Repo slug intentionally unchanged
+      in the rebrand so Sonar/submission links stay valid.
 - [ ] **Real LLM for Omega (optional)**: `OMEGA_MODEL` + vendor key in env,
       entered by Raj. Default free local provider already works.
 - [ ] **6-hour unattended run**: `npm run night-shift` on 21–22 Dec,

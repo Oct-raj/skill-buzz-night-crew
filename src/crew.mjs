@@ -13,7 +13,22 @@ export async function runCrew({ target, outDir, durationMs = 0, heartbeatMs = 30
   const logPath = path.join(outDir, "run-log.jsonl");
   const statePath = path.join(outDir, "state.json");
   let state = { steps: {}, startedAt: new Date().toISOString() };
-  if (resume) { try { state = JSON.parse(await readFile(statePath, "utf8")); } catch {} }
+  if (resume) {
+    try {
+      const parsed = JSON.parse(await readFile(statePath, "utf8"));
+      if (parsed && typeof parsed === "object" && parsed.steps && typeof parsed.steps === "object") state = parsed;
+    } catch {
+      // No readable prior state (first run, or the plug was pulled mid-write):
+      // start fresh instead of crashing the resumed shift.
+    }
+    // A step recorded without its result is not done: re-run it rather than
+    // dereferencing missing scan/fixes/report data later.
+    if (state.steps.watcher && (!state.steps.watcher.scan || !state.steps.watcher.classification)) {
+      delete state.steps.watcher;
+      delete state.steps.reporter;
+    }
+    if (state.steps.reporter && !state.steps.reporter.reportPath) delete state.steps.reporter;
+  }
   const log = async (event, data = {}) => {
     const row = { at: new Date().toISOString(), event, ...data };
     await appendFile(logPath, JSON.stringify(row) + "\n");
@@ -32,13 +47,14 @@ export async function runCrew({ target, outDir, durationMs = 0, heartbeatMs = 30
     const scanTool = tool({ name: "scan_repo", description: "Read-only scan of the target repo", inputSchema: {},
       execute: async () => { scan = await scanRepo(target); return { filesScanned: scan.filesScanned, issueCount: scan.issueCount, byKind: scan.byKind }; } });
     const classifyTool = tool({ name: "classify_issues", description: "Split issues into safe tidy-ups vs needs-human", inputSchema: {},
-      execute: async () => { classification = classify(scan); return { safeCount: classification.safeCount, needsHumanCount: classification.needsHumanCount, verdict: classification.verdict }; } });
+      execute: async () => { if (!scan) throw new Error("scan_repo must run before classify_issues"); classification = classify(scan); return { safeCount: classification.safeCount, needsHumanCount: classification.needsHumanCount, verdict: classification.verdict }; } });
     const plan = [{ tool: "scan_repo" }, { tool: "classify_issues" }];
     const provider = createRuleProvider(plan, "Watcher done: repo scanned and issues classified.");
     const agent = { name: "Watcher", instructions: "Scan the repo with scan_repo, then classify_issues. Never edit files.", model: provider.id, tools: [scanTool, classifyTool] };
     const result = process.env.OMEGA_MODEL
       ? await runAgent({ ...agent, model: process.env.OMEGA_MODEL }, `Scan ${target} and classify the issues.`)
       : await runAgent(agent, `Scan ${target} and classify the issues.`, { providers: [provider] });
+    if (!scan || !classification) throw new Error("Watcher agent finished without running scan/classify tools; not marking the step done.");
     state.steps.watcher = { scan, classification, traceId: result.traceId, toolCalls: (result.toolResults ?? []).length };
     await save();
     await log("watcher.done", { issueCount: scan.issueCount, traceId: result.traceId });
@@ -52,6 +68,7 @@ export async function runCrew({ target, outDir, durationMs = 0, heartbeatMs = 30
       execute: async () => { fixes = await prepareSafeFixes(target, classification, outDir); return { changedFiles: fixes.changedFiles, tirion: fixes.tirion.status }; } });
     const reportTool = tool({ name: "write_morning_report", description: "Write the Morning Report markdown", inputSchema: {},
       execute: async () => {
+        if (!fixes) throw new Error("prepare_safe_fixes must run before write_morning_report");
         reportPath = path.join(outDir, "MORNING-REPORT.md");
         await writeFile(reportPath, morningReport({ startedAt: state.startedAt, finishedAt: new Date().toISOString(), target, scan, classification, fixes, runLogPath: logPath, modelLabel }));
         return { reportPath };
@@ -62,16 +79,21 @@ export async function runCrew({ target, outDir, durationMs = 0, heartbeatMs = 30
     const result = process.env.OMEGA_MODEL
       ? await runAgent({ ...agent, model: process.env.OMEGA_MODEL }, "Prepare safe fixes and write the Morning Report.")
       : await runAgent(agent, "Prepare safe fixes and write the Morning Report.", { providers: [provider] });
+    if (!fixes || !reportPath) throw new Error("Reporter agent finished without preparing fixes and writing the report; not marking the step done.");
     state.steps.reporter = { fixes: { changedFiles: fixes.changedFiles, tirion: fixes.tirion }, reportPath, traceId: result.traceId };
     await save();
     await log("reporter.done", { reportPath, traceId: result.traceId });
   } else await log("reporter.skipped-resume");
 
   // Unattended heartbeat: stay on shift, re-scan periodically, log proof of life.
+  // Guard the timers: NaN/zero/negative values would otherwise busy-loop
+  // re-scanning for the whole shift (or never end it).
+  const shiftMs = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 0;
+  const beatMs = Number.isFinite(heartbeatMs) && heartbeatMs > 0 ? heartbeatMs : 30 * 60 * 1000;
   const shiftStart = Date.now();
   let beat = 0;
-  while (Date.now() - shiftStart < durationMs) {
-    await sleep(Math.min(heartbeatMs, durationMs - (Date.now() - shiftStart)));
+  while (Date.now() - shiftStart < shiftMs) {
+    await sleep(Math.min(beatMs, shiftMs - (Date.now() - shiftStart)));
     beat++;
     const scan = await scanRepo(target);
     await log("heartbeat", { beat, elapsedMs: Date.now() - shiftStart, issueCount: scan.issueCount });

@@ -1,14 +1,19 @@
-# 🌙 Skill Buzz Night Crew
+# 🌙 NightCrew
 
-**Two AI agents work the night shift on your code. You wake up to a Morning Report.**
+**Drop any repo in. Sleep. Wake up to a Morning Report.**
+
+Two AI agents work the night shift on your code — any repository, not one
+app — and hand you a safe, honest Morning Report in the morning.
 
 Built for the [WeMakeDevs Night Shift hackathon](https://www.wemakedevs.org/hackathons/nightshift)
 (17–23 Dec 2026) with **Tirion** (Sonar's coding agent), **Omega**
 (Future AGI's agent framework) and **SonarQube**.
 
-Raj runs Skill Buzz, a student micro-gig marketplace. The boring developer
-job nobody does at night: checking the codebase for small problems before
-they grow. The Night Crew does it unattended — safely.
+Every developer knows the boring job nobody does at night: checking the
+codebase for small problems before they grow. NightCrew does it unattended
+on **any repo you point it at** — safely. It was born on Raj's own
+Skill Buzz codebase, but nothing in it is tied to that app: one flag,
+`--target /path/to/any/repo`, and the crew works your project instead.
 
 ## The crew
 
@@ -49,15 +54,21 @@ Output per run (`runs/<timestamp>/`): `MORNING-REPORT.md`, `run-log.jsonl`
 
 ## Tirion + SonarQube
 
-- **Tirion CLI** is detected automatically (`~/.local/bin/tirion` or
-  `TIRION_BIN`). With a model provider configured in Tirion
-  (`tirion auth login --setup`) and `NIGHT_CREW_TIRION_REVIEW=1`, the
-  Fixer asks Tirion headlessly (`tirion --prompt ... --format result-json`)
-  to review the safe-fix list. Tirion's output is reported, never auto-applied.
-- **SonarQube Cloud**: `.github/workflows/sonarqube.yml` +
-  `sonar-project.properties` are ready. Create the free public project,
-  fill project/organization keys, add the `SONAR_TOKEN` GitHub secret —
-  main branch must pass the event quality gate (never weakened).
+- **Tirion CLI** runs on a **free local model** — llama.cpp serving
+  Qwen3-1.7B on `127.0.0.1:9931`, no account or API key
+  (`scripts/start-local-model.sh`, config in `tirion-settings.toml`).
+  Proof: `runs/tirion-local-proof/PROOF.md` (Tirion read a real source
+  file through its tools, $0). With the server up and
+  `NIGHT_CREW_TIRION_REVIEW=1`, the Fixer asks Tirion headlessly
+  (`tirion --prompt ... --format result-json`) to review the safe-fix
+  list. Tirion's output is reported, never auto-applied.
+- **SonarQube Cloud**: project **NightCrew** is live (free, public repo,
+  first automatic analysis 20 Dec 2026):
+  https://sonarcloud.io/summary/overall?id=Oct-raj_skill-buzz-night-crew&branch=main
+  The project key keeps the original repo slug so the quality-gate
+  history and links never break. `.github/workflows/sonarqube.yml` +
+  `sonar-project.properties` carry the real keys; main must pass the
+  event quality gate (never weakened).
 
 See `docs/SETUP-CHECKLIST.md` for the exact account steps and what is
 proven vs pending.

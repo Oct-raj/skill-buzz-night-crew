@@ -1,0 +1,20 @@
+# Tirion with a free local model only — no account, no API key, no cost.
+# Start the local server first (see docs/SETUP-CHECKLIST.md), then run
+# Tirion from this folder. The model runs on this machine via llama.cpp.
+schema_version = 1
+
+[provider_profiles.llamacpp.authentication.primary]
+source = "none"
+
+[model_profiles.local-qwen]
+provider_profile = "llamacpp"
+base_model = "qwen3-1.7b"
+reasoning_effort = "off"
+max_output_tokens = 1024
+temperature = 0.2
+
+[roles]
+build = "local-qwen"
+plan = "local-qwen"
+ask = "local-qwen"
+utility = "local-qwen"

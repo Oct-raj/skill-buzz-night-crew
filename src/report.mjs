@@ -2,7 +2,7 @@ export function morningReport({ startedAt, finishedAt, target, scan, classificat
   const top = classification.needsHuman.slice(0, 10)
     .map((i) => `- **${i.severity}** ${i.kind} — \`${i.file}:${i.line}\` ${i.detail}`).join("\n") || "- Nothing needs a human today.";
   const kinds = Object.entries(scan.byKind).map(([k, v]) => `| ${k} | ${v} |`).join("\n") || "| none | 0 |";
-  return `# ☀️ Morning Report — Skill Buzz Night Crew
+  return `# ☀️ Morning Report — NightCrew
 
 Good morning Raj. While you slept, the crew checked the code.
 

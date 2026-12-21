@@ -1,8 +1,8 @@
 {
-  "name": "skill-buzz-night-crew",
+  "name": "nightcrew",
   "version": "0.1.0",
-  "description": "Two Omega agents check Skill Buzz code overnight and write a Morning Report. Built for WeMakeDevs Night Shift (17-23 Dec 2026) with Tirion + Omega + SonarQube.",
-  "main": "index.js",
+  "description": "Drop any repo in, sleep: two Omega agents check your code overnight and write a Morning Report. Built for WeMakeDevs Night Shift (17-23 Dec 2026) with Tirion + Omega + SonarQube.",
+  "main": "src/cli.mjs",
   "scripts": {
     "start": "node src/cli.mjs",
     "demo": "node src/cli.mjs --minutes 0",
